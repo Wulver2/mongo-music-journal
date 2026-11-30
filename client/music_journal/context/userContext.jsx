@@ -9,7 +9,7 @@ export function UserContextProvider({ children }) {
     useEffect(() => {
         if (!user) {
             //create route in backend to get user data
-            axios.get('http://localhost:5001/auth/me').then(({ data }) => {
+            axios.get(`${import.meta.env.VITE_API_URL}/auth/me`).then(({ data }) => {
                 setUser(data);
             })
         }

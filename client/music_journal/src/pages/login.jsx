@@ -15,7 +15,6 @@ export function Login() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            console.log(`base login url: ${import.meta.env.VITE_API_URL}`);
             const userInfo = await axios.post(`${import.meta.env.VITE_API_URL}/auth/login`, form);
             setUser(userInfo.data)
             navigate("/");
