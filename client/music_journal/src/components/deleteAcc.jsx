@@ -12,7 +12,7 @@ export function DeleteAcc() {
     const handleDelete = async() => {
         try {
             
-            await axios.delete("http://localhost:5001/auth/deleteAcc", {data: {id: user.id}});
+            await axios.delete(`${import.meta.env.VITE_API_URL}/auth/deleteAcc`, {data: {id: user.id}});
             setUser(null)
             navigate("/");
         } catch (error) {

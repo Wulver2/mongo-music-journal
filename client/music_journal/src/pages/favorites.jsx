@@ -19,9 +19,9 @@ export function Favorites() {
         try {
             //add albums and artists later
             const id = user.id;
-            const songs = await axios.get(`http://localhost:5001/favorites/songs/${id}`);
-            const artists = await axios.get(`http://localhost:5001/favorites/artists/${id}`);
-            const albums = await axios.get(`http://localhost:5001/favorites/albums/${id}`)
+            const songs = await axios.get(`${import.meta.env.VITE_API_URL}/favorites/songs/${id}`);
+            const artists = await axios.get(`${import.meta.env.VITE_API_URL}/favorites/artists/${id}`);
+            const albums = await axios.get(`${import.meta.env.VITE_API_URL}/favorites/albums/${id}`)
 
             setFavoriteSongs(songs.data);
             setFavoriteArtists(artists.data);

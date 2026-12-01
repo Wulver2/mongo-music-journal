@@ -9,7 +9,7 @@ export function SongProfile() {
 
     const getSong = async () => {
         try {
-            const songInfo = await axios.get(`http://localhost:5001/songs/${id}`);
+            const songInfo = await axios.get(`${import.meta.env.VITE_API_URL}/songs/${id}`);
             setSong(songInfo.data)
         } catch (error) {
 

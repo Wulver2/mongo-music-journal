@@ -11,7 +11,7 @@ export function ArtistProfile() {
 
     const getArtist = async () => {
         try {
-            const artistInfo = await axios.get(`http://localhost:5001/artists/${id}`)
+            const artistInfo = await axios.get(`${import.meta.env.VITE_API_URL}/artists/${id}`)
             setArtist(artistInfo.data)
         } catch (error) {
             console.error(error.message);

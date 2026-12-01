@@ -9,7 +9,7 @@ export function Logout() {
 
     const handleClick = async() => {
         try {
-            await axios.post("http://localhost:5001/auth/logout");
+            await axios.post(`${import.meta.env.VITE_API_URL}/auth/logout`);
             setUser(null)
             navigate("/");
         } catch (error) {

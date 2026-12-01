@@ -10,7 +10,7 @@ export function Artists() {
 
     const getArtists = async () => {
         try {
-            const artistInfo = await axios.get("http://localhost:5001/artists");
+            const artistInfo = await axios.get(`${import.meta.env.VITE_API_URL}/artists`);
 
             setArtist(artistInfo.data);
         } catch (error) {

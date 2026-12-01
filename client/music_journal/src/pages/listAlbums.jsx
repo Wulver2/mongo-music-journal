@@ -10,7 +10,7 @@ export function Albums() {
 
     const getAlbums = async () => {
         try {
-            const albumsInfo = await axios.get("http://localhost:5001/albums");
+            const albumsInfo = await axios.get(`${import.meta.env.VITE_API_URL}/albums`);
             setAlbums(albumsInfo.data);
         } catch (error) {
             console.error(error.message);
@@ -29,7 +29,7 @@ export function Albums() {
     const favoriteAlbum = async(e, id) => {
         e.preventDefault()
         try {
-            await axios.post("http://localhost:5001/favorites/album", {albumId: id, id: user.id})
+            await axios.post(`${import.meta.env.VITE_API_URL}/favorites/album`, {albumId: id, id: user.id})
         } catch (error) {
             console.error(error.message)
         }

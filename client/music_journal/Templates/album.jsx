@@ -9,7 +9,7 @@ export function AlbumProfile() {
 
     const getAlbum = async () => {
         try {
-            const albumInfo = await axios.get(`http://localhost:5001/albums/${id}`)
+            const albumInfo = await axios.get(`${import.meta.env.VITE_API_URL}albums/${id}`)
             setAlbum(albumInfo.data)
         } catch (error) {
             console.error(error.message)
