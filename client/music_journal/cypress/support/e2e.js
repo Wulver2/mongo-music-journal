@@ -15,3 +15,12 @@
 
 // Import commands.js using ES2015 syntax:
 import './commands'
+
+before(() => {
+    // api winds down when not in use, give it time to wake up before testcases
+    cy.request({
+        url: "https://testing-backend-mongo-music-journal.onrender.com",
+        failOnStatusCode: false,
+        timeout: 50000
+    })
+})
