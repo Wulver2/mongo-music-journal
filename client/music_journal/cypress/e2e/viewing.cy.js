@@ -1,15 +1,17 @@
 // TODO: once more artists and albums are added to testing seed update looping methods
 describe('viewing songs, albums, etc logged-in', () => {
-    before("log in", () => {
-        //login
-        cy.visit("login")
-        cy.get("[data-cy='email']").type("test@example.com");
-        cy.get("[data-cy='password']").type("password");
-        cy.get("[data-cy='submit']").click();
-        cy.visit("/songs")
+    beforeEach("log in", () => {
+        cy.session('user', () => {
+            cy.visit("login")
+            cy.get("[data-cy='email']").type("test@example.com");
+            cy.get("[data-cy='password']").type("password");
+            cy.get("[data-cy='submit']").click();
+            cy.url().should('eq', "http://localhost:5173/");
+        })
     })
     it("shows favorite button on each song", () => {
         // only have 7 songs for testing environment
+        cy.visit("/songs")
         for (var i = 0; i < 7; i++) {
             cy.get(`[data-cy="star${i}"]`).should('contain', "★")
         }
