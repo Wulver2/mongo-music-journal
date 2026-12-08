@@ -1,14 +1,16 @@
-// TODO: once more artists and albums are added to testing seed update looping methods
-describe('viewing songs, albums, etc logged-in', () => {
-    beforeEach("log in", () => {
-        cy.session('user', () => {
+function login() {
             cy.visit("login")
             cy.get("[data-cy='email']").type("test@example.com");
             cy.get("[data-cy='password']").type("password");
             cy.get("[data-cy='submit']").click();
             cy.url().should('eq', "http://localhost:5173/");
-        })
-    })
+}
+
+// Tests are failing, seems to be due to login not persisting on reload. may have something to do with
+// the auth/me route
+// TODO: once more artists and albums are added to testing seed update looping methods
+describe('viewing songs, albums, etc logged-in', () => {
+
     it("shows favorite button on each song", () => {
         // only have 7 songs for testing environment
         cy.visit("/songs")
