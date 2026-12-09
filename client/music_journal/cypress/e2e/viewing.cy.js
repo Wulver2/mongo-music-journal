@@ -10,7 +10,9 @@ function login() {
 // the auth/me route
 // TODO: once more artists and albums are added to testing seed update looping methods
 describe('viewing songs, albums, etc logged-in', () => {
-
+    BeforeEach (() => {
+        login()
+    })
     it("shows favorite button on each song", () => {
         // only have 7 songs for testing environment
         cy.visit("/songs")
