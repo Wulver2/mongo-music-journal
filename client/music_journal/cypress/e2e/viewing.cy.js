@@ -6,11 +6,9 @@ function login() {
             cy.url().should('eq', "http://localhost:5173/");
 }
 
-// Tests are failing, seems to be due to login not persisting on reload. may have something to do with
-// the auth/me route
 // TODO: once more artists and albums are added to testing seed update looping methods
 describe('viewing songs, albums, etc logged-in', () => {
-    BeforeEach (() => {
+    beforeEach (() => {
         login()
     })
     it("shows favorite button on each song", () => {
