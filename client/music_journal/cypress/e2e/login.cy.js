@@ -27,6 +27,6 @@ describe("login tests", () => {
         cy.get("[data-cy='submit']").click();
         cy.url().should('eq', "http://localhost:5173/");
         // should say welcome back, username
-        //cy.get("h1").should('contain', "welcome back, ");
+        cy.get("h1").should('contain', "Welcome back, ");
     })
 })
