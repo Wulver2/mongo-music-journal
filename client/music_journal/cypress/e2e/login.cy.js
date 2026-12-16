@@ -9,7 +9,7 @@ describe("login tests", () => {
         cy.get("[data-cy='email']").type("wrongemail@example.com");
         cy.get("[data-cy='password']").type("password");
         cy.get("[data-cy='submit']").click();
-        //cy.get("[data-cy='error']").should('contain', "email does not exist")
+        cy.get("[data-cy='error']").should('contain', "Incorrect email or password")
         cy.url().should('eq', "http://localhost:5173/login");
     })
 
@@ -17,7 +17,7 @@ describe("login tests", () => {
         cy.get("[data-cy='email']").type("test@example.com");
         cy.get("[data-cy='password']").type("wrongPassword");
         cy.get("[data-cy='submit']").click();
-        //cy.get("[data-cy='error']").should("contain", "Incorrect password. Please try again.");
+        cy.get("[data-cy='error']").should("contain", "Incorrect email or password");
         cy.url().should('eq', "http://localhost:5173/login");
     })
 

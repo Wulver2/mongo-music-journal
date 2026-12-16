@@ -11,6 +11,7 @@ export function Login() {
         email: "",
         password: ""
     });
+    const [isLoginError, setisLoginError] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -19,6 +20,7 @@ export function Login() {
             setUser(userInfo.data)
             navigate("/");
         } catch (error) {
+            setisLoginError(true);
             console.error(error.message);
         }
     }
@@ -44,6 +46,7 @@ export function Login() {
                         (e) => {
                             setForm({ ...form, password: e.target.value })
                         }} />
+                {isLoginError && <p data-cy='error' className="text-red-600">Incorrect email or password</p>}
                 <button type="submit" data-cy="submit"
                 className="pl-28  pr-28 bg-green-600 self-center rounded-sm hover:bg-green-700">
                     Log in
