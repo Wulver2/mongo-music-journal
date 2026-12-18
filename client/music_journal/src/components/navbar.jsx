@@ -17,12 +17,12 @@ export function Navbar() {
                 <Link to="/albums"> Albums </Link>
                 {!user ?
                 <>
-                <Link to="/login"> Login </Link>
-                <Link to="/register"> Register </Link>
+                <Link to="/login" data-cy="nav-login"> Login </Link>
+                <Link to="/register" data-cy="nav-register"> Register </Link>
                 </> 
                 : 
                 <>
-                <Link to="/favorites">Favorites</Link> 
+                <Link data-cy="favorites" to="/favorites">Favorites</Link> 
                 <Link data-cy="settings" to="/settings"> Settings </Link>
                 <Logout></Logout>
                 </>

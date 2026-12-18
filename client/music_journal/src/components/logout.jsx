@@ -17,6 +17,6 @@ export function Logout() {
         }
     }
     return (
-        <button onClick={handleClick}>Log out</button>
+        <button data-cy="logout" onClick={handleClick}>Log out</button>
     )
 }
