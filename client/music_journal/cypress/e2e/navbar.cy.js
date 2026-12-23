@@ -1,13 +1,13 @@
 describe("guest user navigation bar", () => {
     //should be missing settings and favorites page
     it("has login", () => {
-        cy.get("[data-cy='nav-login']").should.exist('exist')
+        cy.get("[data-cy='nav-login']").should('exist')
     })
     it("has registration", () => {
-        cy.get("[data-cy='nav-register']").should.exist('exist')
+        cy.get("[data-cy='nav-register']").should('exist')
     })
     it("does not have logout", () => {
-        cy.get("[data-cy='logout']").should.exist('not.exist')
+        cy.get("[data-cy='logout']").should('not.exist')
     })
 });
 
@@ -21,12 +21,12 @@ describe("logged-in user navigation bar", () => {
     });
 
     it("does not have login", () => {
-        cy.get("[data-cy='nav-login']").should.exist('not.exist')
+        cy.get("[data-cy='nav-login']").should('not.exist')
     })
     it("does not have registration", () => {
-        cy.get("[data-cy='nav-register']").should.exist('not.exist')
+        cy.get("[data-cy='nav-register']").should('not.exist')
     })
     it("has logout", () => {
-        cy.get("[data-cy='logout']").should.exist('exist')
+        cy.get("[data-cy='logout']").should('exist')
     })
 })
