@@ -1,4 +1,7 @@
 describe("guest user navigation bar", () => {
+    beforeEach("visit homepage", () => {
+        cy.visit("/")
+    })
     //should be missing settings and favorites page
     it("has login", () => {
         cy.get("[data-cy='nav-login']").should('exist')
