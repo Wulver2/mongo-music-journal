@@ -12,6 +12,9 @@ describe("guest user navigation bar", () => {
     it("does not have logout", () => {
         cy.get("[data-cy='logout']").should('not.exist')
     })
+    it("does not have settings", () => {
+        cy.get("[data-cy='settings']").should('not.exist')
+    })
 });
 
 // need to log in before
@@ -31,5 +34,8 @@ describe("logged-in user navigation bar", () => {
     })
     it("has logout", () => {
         cy.get("[data-cy='logout']").should('exist')
+    })
+    it("has settings", () => {
+        cy.get("[data-cy='settings']").should('exist')
     })
 })
